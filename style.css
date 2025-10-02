@@ -1,0 +1,759 @@
+:root {
+  /* Color Palette: Appetizing Yellow with Gold Accents */
+  --color-primary: #ffd700; /* Rich Yellow/Gold - Kuning Cerah yang Menggugah Selera */
+  --color-gold-accent: #daa520; /* True Gold Accent for premium highlights */
+  --color-dark: #2c3e50; /* Dark Navy/Accent for headings and text (Excellent readability) */
+  --color-text: #666666; /* Light gray text for paragraphs */
+  --color-bg-light: #fffae6; /* Creamy light background for sections */
+  --color-white: #ffffff;
+
+  /* Shadows */
+  --shadow-subtle: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-gold: 0 6px 15px rgba(218, 165, 32, 0.4);
+
+  /* WhatsApp Color */
+  --color-whatsapp: #25d366;
+}
+
+/* === Global Reset and Typography === */
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  outline: none;
+  border: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth Cubic Transition */
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem; /* Lebih besar karena header fixed */
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+section {
+  padding: 5rem 9%;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-dark);
+  font-weight: 700;
+}
+
+h2 {
+  text-align: center;
+  font-size: 4rem;
+  color: var(--color-dark);
+  margin-bottom: 5rem;
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--color-gold-accent);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* === HEADER & NAVIGATION (Clean and Modern) === */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--color-white);
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 9%;
+}
+
+.header .logo {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+}
+
+.header .logo .logo-image {
+  height: 6rem;
+  width: auto;
+  margin-right: 1rem;
+}
+
+.header .logo span:nth-child(2) {
+  color: var(--color-dark);
+}
+
+.header .logo span:nth-child(3) {
+  color: var(--color-gold-accent); /* Aksen Emas pada nama */
+  margin-left: 0.5rem;
+}
+
+.header .navbar a {
+  font-size: 1.7rem;
+  margin-left: 2.5rem;
+  color: var(--color-dark);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.header .navbar a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--color-gold-accent);
+  transition: width 0.3s ease;
+}
+
+.header .navbar a:hover,
+.header .navbar a.active {
+  color: var(--color-gold-accent);
+}
+
+.header .navbar a:hover::after {
+  width: 100%;
+}
+
+/* Ikon Tambahan */
+.header .icons {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+#menu-btn,
+#cart-btn {
+  font-size: 2.6rem;
+  color: var(--color-dark);
+  cursor: pointer;
+  position: relative;
+  transition: color 0.2s, transform 0.2s;
+}
+
+#cart-btn:hover,
+#menu-btn:hover {
+  color: var(--color-gold-accent);
+  transform: scale(1.1);
+}
+
+#cart-btn .cart-count {
+  background: red;
+  top: -1.2rem;
+  right: -1.2rem;
+  /* ... (gaya count tetap sama) ... */
+}
+
+#menu-btn {
+  display: none;
+}
+
+/* === HERO SECTION (HOME) === */
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  background: var(--color-bg-light); /* Creamy Background */
+  padding-top: 10rem;
+}
+
+.home .content {
+  flex: 1 1 45rem;
+}
+
+.home .content h1 {
+  font-size: 6rem;
+  line-height: 1.2;
+}
+
+.home .content .highlight {
+  color: var(--color-gold-accent);
+  /* Animasi shake untuk kesan kriuk yang menggoda */
+  display: inline-block;
+}
+
+.home .content p {
+  font-size: 1.8rem;
+  color: var(--color-text);
+  padding: 1.5rem 0;
+}
+
+.home .image-food {
+  flex: 1 1 45rem;
+  text-align: center;
+}
+
+.home .image-food img {
+  width: 90%;
+  max-height: 400px;
+  object-fit: contain;
+  /* Efek Melty/Glow - Lebih halus dan premium */
+  box-shadow: 0 15px 30px rgba(255, 215, 0, 0.4);
+  border-radius: 15px;
+}
+
+/* Tombol CTA (GOLD) */
+.btn-cta {
+  display: inline-block;
+  padding: 1.4rem 4rem;
+  border-radius: 5rem;
+  background: var(--color-gold-accent);
+  color: var(--color-dark);
+  font-size: 2rem;
+  margin-top: 2rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-gold);
+  transition: all 0.3s ease;
+}
+.btn-cta:hover {
+  background: var(--color-dark);
+  color: var(--color-white);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.3);
+  transform: translateY(-5px);
+}
+
+/* === ABOUT US SECTION === */
+.about {
+  background: var(--color-white);
+}
+
+.about .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4rem;
+}
+
+.about .row .image {
+  flex: 1 1 40rem;
+  position: relative;
+  /* Efek bayangan produk profesional */
+  padding: 10px;
+  background: var(--color-bg-light);
+  border-radius: 10px;
+}
+
+.about .row .image img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  box-shadow: var(--shadow-subtle);
+}
+
+.about .row .content {
+  flex: 1 1 50rem;
+}
+
+.about .row .content h3 {
+  font-size: 3.5rem;
+  color: var(--color-gold-accent);
+  margin-bottom: 2rem;
+}
+
+.about .row .content p {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.about .row .content .icons-container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3rem;
+  gap: 2rem;
+}
+
+.about .row .content .icons-item {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 600;
+  padding: 1.5rem;
+  border-radius: 8px;
+  flex: 1;
+  border: 1px solid var(--color-bg-light);
+  box-shadow: var(--shadow-subtle);
+}
+
+.about .row .content .icons-item i {
+  font-size: 3.5rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+  /* Subtle pulsing effect */
+  animation: pulse-icon 1.5s infinite alternate;
+}
+
+@keyframes pulse-icon {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+/* === MENU SECTION === */
+.menu {
+  background: var(--color-bg-light); /* Latar belakang creamy untuk memisahkan section */
+}
+
+.menu .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(32rem, 1fr));
+  gap: 3rem;
+}
+
+.menu .box-container .box {
+  text-align: center;
+  background: var(--color-white);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-subtle);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid transparent;
+}
+
+/* Animasi Hover Kartu Menu (Premium Look) */
+.menu .box-container .box:hover {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-8px);
+  border-color: var(--color-gold-accent);
+}
+
+.menu .box-container .box img {
+  height: 22rem; /* Ukuran gambar yang lebih besar */
+  width: 100%;
+  object-fit: cover;
+  border-radius: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.menu .box-container .box h3 {
+  font-size: 2.8rem;
+  color: var(--color-dark);
+}
+
+.menu .box-container .box p {
+  font-size: 1.6rem;
+  color: var(--color-text);
+  padding: 1rem 0;
+  flex-grow: 1;
+}
+
+.menu .box-container .box .price {
+  display: block;
+  font-size: 3rem;
+  color: var(--color-gold-accent);
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Tombol Tambah ke Keranjang (Stronger CTA) */
+.btn-add-to-cart {
+  padding: 1.2rem 2rem;
+  background: var(--color-dark);
+  color: var(--color-white);
+  font-size: 1.8rem;
+  border-radius: 5rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-add-to-cart:hover {
+  background: var(--color-gold-accent);
+  color: var(--color-dark);
+  transform: scale(1.05);
+  animation: none; /* Disable pulsate on menu box hover */
+}
+
+/* === REVIEWS/TESTIMONIALS SECTION === */
+.reviews {
+  background: var(--color-white);
+}
+
+.reviews .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(35rem, 1fr));
+  gap: 3rem;
+  justify-content: center;
+}
+
+.reviews .review-box {
+  background: var(--color-bg-light);
+  border-radius: 1rem;
+  padding: 3rem;
+  box-shadow: var(--shadow-subtle);
+  text-align: left;
+  /* Garis emas tebal untuk premium look */
+  border-left: 5px solid var(--color-gold-accent);
+  position: relative;
+}
+
+.reviews .review-box p {
+  font-size: 1.7rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  font-style: italic;
+  color: var(--color-text);
+}
+
+.reviews .review-box .user {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.reviews .review-box .user i {
+  font-size: 5rem;
+  color: var(--color-primary);
+}
+
+.reviews .review-box .user h3 {
+  font-size: 2.2rem;
+  color: var(--color-dark);
+}
+
+.reviews .review-box .user .stars i {
+  font-size: 1.6rem;
+  color: var(--color-gold-accent);
+}
+
+/* === KONTAK & SOSIAL MEDIA === */
+.contact {
+  text-align: center;
+  background: #fcfcfc;
+}
+
+.contact h2 {
+  color: var(--color-dark);
+}
+
+.contact p {
+  font-size: 1.8rem;
+  margin: 1rem 0 4rem;
+}
+
+.contact .social-links {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.contact .social-icon {
+  font-size: 4.5rem;
+  color: var(--color-dark);
+  width: 7rem;
+  height: 7rem;
+  line-height: 7rem;
+  border-radius: 50%;
+  box-shadow: var(--shadow-subtle);
+}
+
+.contact .fa-whatsapp:hover {
+  background: var(--color-whatsapp);
+  color: var(--color-white);
+}
+.contact .fa-instagram:hover {
+  /* Instagram Gradient */
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  color: var(--color-white);
+}
+.contact .fa-map-marker-alt:hover {
+  background: #4285f4;
+  color: var(--color-white);
+}
+
+/* === FOOTER === */
+.footer {
+  background: var(--color-dark);
+  text-align: center;
+  padding: 2.5rem 9%;
+}
+
+.footer .credit {
+  font-size: 1.6rem;
+  color: #bdc3c7;
+}
+
+.footer .credit i {
+  color: red;
+}
+
+/* === MODAL KERANJANG BELANJA === */
+.cart-modal-overlay.active .cart-modal {
+  transform: translateY(0);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.cart-modal {
+  padding: 3rem;
+  border-top: 5px solid var(--color-gold-accent); /* Emas pada modal */
+  transform: translateY(-100px);
+}
+
+.cart-modal h3 {
+  color: var(--color-gold-accent);
+}
+
+.cart-total {
+  border-top: 2px solid var(--color-gold-accent);
+}
+
+.btn-checkout {
+  background: var(--color-whatsapp);
+  font-size: 2rem;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+.btn-checkout:hover {
+  background: #20b05b;
+}
+
+/* Keranjang item actions */
+.cart-item-actions button {
+  border: 1px solid var(--color-text);
+}
+.cart-item-actions button:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Teks keranjang kosong */
+.empty-cart-message {
+  font-size: 1.8rem;
+  color: var(--color-gold-accent);
+}
+
+/* === RESPONSIVE DESIGN (Mobile) === */
+@media (max-width: 991px) {
+  html {
+    font-size: 50%;
+  }
+  .header {
+    padding: 1rem 2rem;
+  }
+  section {
+    padding: 3rem 5%;
+  }
+  .home {
+    text-align: center;
+  }
+  .home .content {
+    order: 2;
+  }
+  .home .image-food {
+    order: 1;
+  }
+  .home .content h1 {
+    font-size: 5rem;
+  }
+  .about .row {
+    text-align: center;
+  }
+  .about .row .content .icons-container {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  #menu-btn {
+    display: inline-block;
+  }
+  .header .navbar {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    background: var(--color-white);
+    border-top: 0.1rem solid rgba(0, 0, 0, 0.1);
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  .header .navbar.active {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .header .navbar a {
+    display: block;
+    margin: 1rem;
+    padding: 1.5rem;
+    font-size: 2.2rem;
+    border-bottom: 1px solid #eee;
+  }
+  .header .navbar a:hover::after {
+    width: 0;
+  }
+  h2 {
+    font-size: 3.5rem;
+  }
+}
+
+/* === JS FLY-TO-CART ANIMATION STYLE === */
+.flying-product {
+  /* Harus di atas semua elemen lain */
+  z-index: 3000;
+  filter: blur(2px);
+  object-fit: cover;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* === MODAL KERANJANG BELANJA (Revisi Final) === */
+
+.cart-modal-overlay {
+  /* KRITIS: Memastikan Modal Fixed di Seluruh Viewport */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Overlay gelap yang menutupi konten di bawahnya */
+  background: rgba(44, 62, 80, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  /* Z-Index tertinggi agar tampil di atas header */
+  z-index: 5000;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.cart-modal-overlay.active {
+  display: flex;
+  opacity: 1;
+}
+
+.cart-modal {
+  background: var(--color-white);
+  padding: 3rem 4rem;
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 450px;
+  position: relative;
+  /* Animasi masuk dari atas */
+  transform: translateY(-50px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-top: 8px solid var(--color-gold-accent);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); /* Shadow lebih tebal */
+}
+
+.cart-modal-overlay.active .cart-modal {
+  transform: translateY(0) scale(1);
+}
+
+.cart-modal h3 {
+  font-size: 3.2rem;
+  text-align: center;
+  margin-bottom: 2.5rem;
+  color: var(--color-dark);
+}
+
+#close-cart-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-size: 2.8rem;
+  cursor: pointer;
+  color: var(--color-dark);
+}
+#close-cart-btn:hover {
+  color: red;
+  transform: rotate(90deg);
+}
+
+.cart-items-container {
+  max-height: 40vh; /* Batasan tinggi untuk scroll */
+  overflow-y: auto;
+  margin-bottom: 2rem;
+  padding-right: 1.5rem; /* Tambah padding untuk scrollbar */
+}
+
+/* Scrollbar Style (Opsional, tampilan di Webkit) */
+.cart-items-container::-webkit-scrollbar {
+  width: 8px;
+}
+.cart-items-container::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary);
+  border-radius: 4px;
+}
+.cart-items-container::-webkit-scrollbar-track {
+  background-color: var(--color-bg-light);
+}
+
+/* Gaya untuk setiap item di keranjang */
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #ddd;
+  font-size: 1.6rem;
+}
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+/* ... (Gaya .cart-item-info, .cart-item-actions, dll. tetap sama) ... */
+
+/* Teks keranjang kosong */
+.empty-cart-message {
+  font-size: 1.8rem;
+  color: var(--color-gold-accent);
+  text-align: center;
+  padding: 3rem 0;
+  margin-bottom: 2rem;
+}
+
+.cart-total {
+  font-size: 2.4rem;
+  font-weight: 700;
+  text-align: right;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px dashed var(--color-gold-accent);
+  color: var(--color-dark);
+}
+
+.cart-total span {
+  color: var(--color-gold-accent);
+}
+
+.btn-checkout {
+  /* ... (Gaya checkout button tetap sama) ... */
+  margin-top: 2.5rem;
+}
+
+/* Tambahan: Efek pada Ikon Keranjang saat Aktif */
+#cart-btn.is-active {
+  color: var(--color-gold-accent);
+  transform: scale(1.1);
+}
+
+/* ... (Media Query tetap sama) ... */
